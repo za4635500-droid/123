@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой первый сайт</title>
+  <style>
+    /* ===== Базовые стили ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: #f7f7f7;
+    }
+
+    /* ===== Шапка ===== */
+    header {
+      background: #1f2937;
+      color: #fff;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    /* ===== Контейнер ===== */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== Главный экран ===== */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: #fff;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* ===== Секции ===== */
+    section {
+      padding: 60px 20px;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    /* ===== Карточки услуг ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* ===== Форма ===== */
+    form {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    /* ===== Подвал ===== */
+    footer {
+      background: #1f2937;
+      color: #9ca3af;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Мобильная версия ===== */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.6rem; }
+      nav a { margin-left: 12px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="container">
+      <div class="logo">МойСайт</div>
+      <nav>
+        <a href="#services">Услуги</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Главный экран -->
+  <div class="hero">
+    <h1>Привет! Это мой первый сайт</h1>
+    <p>Простой, быстрый и адаптированный под телефоны.</p>
+    <a href="#contact" class="btn">Связаться со мной</a>
+  </div>
+
+  <!-- Услуги -->
+  <section id="services">
+    <div class="container">
+      <h2>Что я делаю</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>🌐 Сайты</h3>
+          <p>Делаю простые и понятные сайты на HTML и CSS.</p>
+        </div>
+        <div class="card">
+          <h3>🎨 Дизайн</h3>
+          <p>Аккуратное оформление и адаптивная вёрстка.</p>
+        </div>
+        <div class="card">
+          <h3>⚡ Скорость</h3>
+          <p>Лёгкие страницы, которые быстро загружаются.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contact" style="background:#fff;">
+    <div class="container">
+      <h2>Напишите мне</h2>
+      <form onsubmit="event.preventDefault(); this.reset(); alert('Спасибо! Сообщение отправлено.');">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="email" placeholder="Email" required>
+        <textarea rows="4" placeholder="Сообщение" required></textarea>
+        <button type="submit" class="btn">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer>
+    © 2026 МойСайт. Сделано вручную на HTML и CSS.
+  </footer>
+
+</body>
+</html>
